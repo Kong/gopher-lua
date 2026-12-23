@@ -1,6 +1,8 @@
 module github.com/yuin/gopher-lua
 
-go 1.17
+go 1.26.0
+
+toolchain go1.26.12
 
 require github.com/chzyer/readline v0.0.0-20180603132655-2972be24d48e
 
