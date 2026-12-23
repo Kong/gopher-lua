@@ -18,7 +18,7 @@ jobs:
     - name: Run tests
       run: ./_tools/go-inline *.go && go fmt . &&  go test -v ./... -covermode=count -coverprofile=coverage.out -coverpkg=$(go list ./... | sed 's/\n/,/g')
     - name: Send coverage
-      if: "matrix.platform == 'ubuntu-latest'"
+      if: "matrix.platform == 'ubuntu-latest' && matrix.go-version == '1.27.x'"
       env:
         COVERALLS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
