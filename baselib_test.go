@@ -2,6 +2,7 @@ package lua
 
 import (
 	"strconv"
+	"strings"
 	"testing"
 	"time"
 )
@@ -138,4 +139,12 @@ func assertOsDateFields(t *testing.T, key LValue, value LValue, expect time.Time
 			t.Errorf("sec=%v, expect.Second=%v", value.String(), expect.Second())
 		}
 	}
+}
+
+func TestAssertMessageWithPercent(t *testing.T) {
+	L := NewState()
+	defer L.Close()
+	err := L.DoString(`assert(false, "100% done")`)
+	errorIfNil(t, err)
+	errorIfFalse(t, strings.Contains(err.Error(), "100% done"), "%s", err.Error())
 }
